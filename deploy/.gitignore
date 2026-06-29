@@ -1,0 +1,24 @@
+# Segredos - nunca versionar
+.env
+*.env
+
+# Banco de dados de trades (gerado em runtime, não deve ir pro Git)
+user_data/*.sqlite
+user_data/*.sqlite-journal
+
+# Logs (gerados em runtime)
+user_data/logs/*.log
+
+# Dados de mercado e resultados de pesquisa (não fazem parte do deploy)
+user_data/data/
+user_data/backtest_results/*.zip
+user_data/backtest_results/*.json
+user_data/hyperopt_results/
+
+# Notebooks de exploração
+user_data/notebooks/
+
+# Python / sistema
+__pycache__/
+*.pyc
+.DS_Store

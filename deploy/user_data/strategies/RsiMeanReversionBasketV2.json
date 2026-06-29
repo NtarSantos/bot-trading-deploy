@@ -1,0 +1,30 @@
+{
+  "strategy_name": "RsiMeanReversionBasketV2",
+  "params": {
+    "roi": {
+      "0": 0.03,
+      "120": 0.015,
+      "360": 0
+    },
+    "stoploss": {
+      "stoploss": -0.05
+    },
+    "trailing": {
+      "trailing_stop": false,
+      "trailing_stop_positive": null,
+      "trailing_stop_positive_offset": 0.0,
+      "trailing_only_offset_is_reached": false
+    },
+    "max_open_trades": {
+      "max_open_trades": 5
+    },
+    "buy": {
+      "rsi_entry": 27
+    },
+    "sell": {
+      "rsi_exit": 46
+    }
+  },
+  "ft_stratparam_v": 1,
+  "export_time": "2026-06-29 00:09:01.715554+00:00"
+}

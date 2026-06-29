@@ -1,0 +1,28 @@
+---
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    restart: unless-stopped
+    container_name: freqtrade
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    # As variáveis abaixo devem ser cadastradas na aba "Environment" do
+    # EasyPanel, com os valores reais (nunca neste arquivo). O Freqtrade lê
+    # variáveis de ambiente no formato FREQTRADE__SECAO__CHAVE e elas
+    # sobrescrevem os campos vazios correspondentes em config.json.
+    environment:
+      - FREQTRADE__EXCHANGE__KEY=${FREQTRADE__EXCHANGE__KEY}
+      - FREQTRADE__EXCHANGE__SECRET=${FREQTRADE__EXCHANGE__SECRET}
+      - FREQTRADE__API_SERVER__JWT_SECRET_KEY=${FREQTRADE__API_SERVER__JWT_SECRET_KEY}
+      - FREQTRADE__API_SERVER__WS_TOKEN=${FREQTRADE__API_SERVER__WS_TOKEN}
+      - FREQTRADE__API_SERVER__USERNAME=${FREQTRADE__API_SERVER__USERNAME}
+      - FREQTRADE__API_SERVER__PASSWORD=${FREQTRADE__API_SERVER__PASSWORD}
+    # Não expor porta no host: domínio + HTTPS serão configurados pela UI
+    # do EasyPanel (App > Domains), que cuida do Traefik automaticamente.
+    # A UI do EasyPanel vai perguntar qual porta interna do container expor: 8080.
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
+      --config /freqtrade/user_data/config.json
+      --strategy RsiMeanReversionBasketV2
